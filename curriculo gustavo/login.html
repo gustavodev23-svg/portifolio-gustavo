@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Página de Login</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    color: white;
+}
+
+.container {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 10px;
+    width: 300px;
+    box-shadow: 0 0 15px #3b82f6;
+}
+
+h1 {
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 5px;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2563eb;
+}
+
+.erro {
+    color: red;
+    margin-top: 10px;
+    text-align: center;
+}
+
+.sucesso {
+    color: #22c55e;
+    margin-top: 10px;
+    text-align: center;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>Login</h1>
+
+<input type="text" id="usuario" placeholder="Usuário">
+<input type="password" id="senha" placeholder="Senha">
+
+<button onclick="login()">Entrar</button>
+
+<p id="mensagem"></p>
+
+</div>
+
+<script>
+
+function login() {
+
+    const usuario = document.getElementById("usuario").value;
+    const senha = document.getElementById("senha").value;
+
+    const mensagem = document.getElementById("mensagem");
+
+    if(usuario === "" || senha === "") {
+
+        mensagem.textContent = "Preencha todos os campos!";
+        mensagem.className = "erro";
+        return;
+    }
+
+    if(usuario === "admin" && senha === "1234") {
+
+        mensagem.textContent = "Login realizado com sucesso!";
+        mensagem.className = "sucesso";
+
+    } else {
+
+        mensagem.textContent = "Usuário ou senha incorretos!";
+        mensagem.className = "erro";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

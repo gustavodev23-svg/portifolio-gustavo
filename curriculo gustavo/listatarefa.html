@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            width: 300px;
+            box-shadow: 0 0 15px #22c55e;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        input {
+            width: 70%;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 8px;
+            border: none;
+            background: #22c55e;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16a34a;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 15px;
+        }
+
+        li {
+            background: #334155;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .remover {
+            background: red;
+            padding: 3px 6px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Lista de Tarefas</h1>
+
+    <input type="text" id="tarefa" placeholder="Digite uma tarefa">
+    <button onclick="adicionarTarefa()">Adicionar</button>
+
+    <ul id="lista"></ul>
+</div>
+
+<script>
+function adicionarTarefa() {
+    const input = document.getElementById("tarefa");
+    const texto = input.value;
+
+    if (texto === "") {
+        alert("Digite uma tarefa!");
+        return;
+    }
+
+    const lista = document.getElementById("lista");
+
+    const li = document.createElement("li");
+    li.innerHTML = texto + 
+        ' <span class="remover" onclick="removerTarefa(this)">X</span>';
+
+    lista.appendChild(li);
+
+    input.value = "";
+}
+
+function removerTarefa(elemento) {
+    elemento.parentElement.remove();
+}
+</script>
+
+</body>
+</html>
